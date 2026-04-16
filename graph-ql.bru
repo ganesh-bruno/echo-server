@@ -1,0 +1,49 @@
+meta {
+  name: graphql-var-query
+  type: graphql
+  seq: 2
+}
+
+post {
+  url: https://graphqlzero.almansi.me/api
+  body: graphql
+  auth: inherit
+}
+
+body:graphql {
+  query GetPokemon($ability: String!, $name: String!) {
+    abilities {
+      count
+      next
+      previous
+      results {
+        id
+        url
+        name
+      }
+      status
+      message
+    }
+    ability(ability: $ability) {
+    }
+    pokemon(name: $name) {
+      height
+      id
+      name
+      types {
+        type {
+          name
+        }
+      }
+      weight
+    }
+  }
+  
+  
+}
+
+body:graphql:vars {
+  {
+    "name": "pikachu"
+  }
+}

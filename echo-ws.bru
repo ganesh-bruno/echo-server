@@ -1,0 +1,22 @@
+meta {
+  name: echo-ws
+  type: ws
+  seq: 5
+}
+
+ws {
+  url: https://echo.websocket.org
+  body: ws
+  auth: inherit
+}
+
+body:ws {
+  name: message 1
+  type: json
+  content: '''
+    {
+      "name":"usebruno",
+      "msg":"most loving API client by developers"
+    }
+  '''
+}
